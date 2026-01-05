@@ -1,0 +1,3 @@
+- [x] Update lib/widgets/expenses_list/expense_item.dart: Change '\$' to 'Rs'
+- [x] Update lib/widgets/chart/chart.dart: Change symbol: '\$' to symbol: 'Rs'
+- [x] Update lib/widgets/monthly_summary.dart: Change all '\$' to 'Rs'

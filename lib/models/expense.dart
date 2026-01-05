@@ -6,20 +6,49 @@ final formatter = DateFormat.yMd();
 
 const uuid = Uuid();
 
-enum Category { food, travel, leisure, work }
+enum Category {
+  food,
+  travel,
+  leisure,
+  work,
+  health,
+  education,
+  shopping,
+  entertainment,
+  utilities,
+  transportation, other,
+}
 
 const categoryIcons = {
   Category.food: Icons.lunch_dining,
   Category.travel: Icons.flight_takeoff,
   Category.leisure: Icons.movie,
   Category.work: Icons.work,
+  Category.health: Icons.local_hospital,
+  Category.education: Icons.school,
+  Category.shopping: Icons.shopping_cart,
+  Category.entertainment: Icons.movie,
+  Category.utilities: Icons.electrical_services,
+  Category.transportation: Icons.directions_car,
 };
 
 class Expense {
-  Expense({required this.date, required this.title, required this.amount, required this.category})
-  : id = uuid.v4();
+  Expense({
+    required this.date,
+    required this.title,
+    required this.amount,
+    required this.category,
+  }) : id = uuid.v4();
 
-  final String id;
+  Expense.withId({
+    required this.id,
+    required this.date,
+    required this.title,
+    required this.amount,
+    required this.category,
+  });
+
+  String id;
   final String title;
   final double amount;
   final DateTime date;
@@ -31,12 +60,12 @@ class Expense {
 }
 
 class ExpenseBucket {
-  ExpenseBucket({required this.expenses, required this.category,});
+  ExpenseBucket({required this.expenses, required this.category});
 
-  ExpenseBucket.forCategory(
-    List<Expense> allExpenses, this.category) 
-    : expenses = allExpenses.where(
-      (expense) => expense.category == category).toList();
+  ExpenseBucket.forCategory(List<Expense> allExpenses, this.category)
+    : expenses = allExpenses
+          .where((expense) => expense.category == category)
+          .toList();
 
   final Category category;
   final List<Expense> expenses;
@@ -44,7 +73,7 @@ class ExpenseBucket {
   double get totalExpenses {
     double sum = 0;
 
-    for(final expense in expenses) {
+    for (final expense in expenses) {
       sum += expense.amount;
     }
     return sum;
